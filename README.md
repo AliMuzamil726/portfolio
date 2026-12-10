@@ -2,7 +2,7 @@
 
 Live: https://alimuzamil726.github.io/portfolio/
 
-Static single-page portfolio for Ali Muzamil, Full-Stack Developer (React, TypeScript, Python, FastAPI, PostgreSQL), Multan, Pakistan.
+Static single-page portfolio for Ali Muzamil, Full-Stack & AI Developer (React, TypeScript, Python, FastAPI, PostgreSQL), Multan, Pakistan.
 
 ## Contents
 - `index.html` — responsive, accessible single-page portfolio (no build step)
