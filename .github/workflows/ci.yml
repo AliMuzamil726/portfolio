@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  site-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: HTML, anchors and local assets check
+        run: |
+          python - << 'PY'
+          import pathlib
+          import re
+          from html.parser import HTMLParser
+
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          HTMLParser().feed(html)
+          ids = set(re.findall(r'id="([^"]+)"', html))
+          anchors = set(re.findall(r'href="#([^"]+)"', html))
+          missing_anchors = anchors - ids
+          assert not missing_anchors, f"missing anchor targets: {missing_anchors}"
+          local_refs = set(re.findall(r'(?:src|href)="(assets/[^"]+)"', html))
+          missing_files = [r for r in local_refs if not pathlib.Path(r.split("?")[0]).exists()]
+          assert not missing_files, f"missing local assets: {missing_files}"
+          print(f"portfolio check passed: {len(anchors)} anchors, {len(local_refs)} local assets")
+          PY
