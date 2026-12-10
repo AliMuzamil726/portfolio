@@ -29,8 +29,8 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-f
 .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-weight:700;letter-spacing:-.01em}
 .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
 .brand small{display:block;font-size:.72rem;font-weight:600;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
-.nav-links{display:flex;align-items:center;gap:.25rem}
-.nav-links a{text-decoration:none;font-size:.94rem;font-weight:550;color:var(--mut);padding:.55rem .8rem;border-radius:999px}
+.nav-links{display:flex;align-items:center;gap:.15rem;border:1px solid var(--line);border-radius:999px;padding:.3rem;background:#fff;box-shadow:0 12px 30px -22px rgba(0,0,0,.45)}
+.nav-links a{text-decoration:none;font-size:.92rem;font-weight:550;color:var(--mut);padding:.55rem .62rem;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s,transform .25s}.nav-links a.active{color:#fff;background:#111}.nav-links .cta.active{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #111}.nav-links a:hover{transform:translateY(-1px)}
 .nav-links a:hover{color:var(--ink);background:var(--soft)}
 .nav-links .cta{background:var(--ink);color:#fff;margin-left:.4rem;padding:.62rem 1.1rem}
 .nav-links .cta:hover{background:var(--acc);color:#fff}
@@ -150,7 +150,7 @@ footer a{color:var(--acc-d)}
 @media(max-width:700px){
  body{font-size:16px}.wrap{padding:0 1.1rem}
  .menu-btn{display:flex}
- .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:1rem 1.1rem 1.3rem;box-shadow:0 20px 35px rgba(0,0,0,.1)}
+ .nav-links{display:none;border:0;border-radius:0;box-shadow:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:1rem 1.1rem 1.3rem;box-shadow:0 20px 35px rgba(0,0,0,.1)}
  .nav-links.open{display:flex}.nav-links a{padding:.85rem .8rem}.nav-links .cta{margin:.5rem 0 0;text-align:center}
  .stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:1.2rem .7rem}.stat b{font-size:1.9rem}.stat span{font-size:.82rem}
  .sk-row{grid-template-columns:1fr;gap:.5rem}
@@ -161,18 +161,28 @@ footer a{color:var(--acc-d)}
  .btn{width:100%;justify-content:center}.contact .btn{width:100%}
  .hero .btns .btn{width:auto;flex:1}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+[tabindex="-1"]:focus{outline:none}.page-shift{position:fixed;inset:0;z-index:80;background:#fff;pointer-events:none;opacity:0;transform:translateX(100%);display:grid;place-items:center}
+.page-shift span{font-family:var(--serif);font-size:clamp(2rem,6vw,4.5rem);font-weight:600;letter-spacing:-.02em}
+body.section-leaving .page-shift{animation:shiftIn .34s cubic-bezier(.7,0,.2,1) forwards}
+body.section-entering .page-shift{animation:shiftOut .55s cubic-bezier(.7,0,.2,1) forwards}
+body.section-entering header,body.section-entering main,body.section-entering .contact{animation:sectionIn .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes shiftIn{to{opacity:1;transform:translateX(0)}}
+@keyframes shiftOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-100%)}}
+@keyframes sectionIn{from{opacity:0;transform:translateY(46px) scale(.992)}to{opacity:1;transform:none}}
+@media(max-width:1080px) and (min-width:701px){.brand small{display:none}.nav-links a{font-size:.82rem;padding:.5rem .42rem}.nav-links .cta{padding:.55rem .8rem}}
+@media(prefers-reduced-motion:reduce){.page-shift{display:none!important}html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
+<div class="page-shift" aria-hidden="true"><span id="shift-label">Home</span></div>
 <nav aria-label="Primary">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Ali Muzamil — home"><img src="assets/ali-avatar.jpg" alt="" width="42" height="42"><span>Ali Muzamil<small>Full-Stack &amp; AI Developer</small></span></a>
     <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open navigation menu"><span></span><span></span></button>
     <div class="nav-links" id="menu">
-      <a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#services">Services</a><a href="#ai-agents">AI Agents</a>
-      <a class="cta" href="#contact">Let’s talk</a>
+      <a href="#top">Home</a><a href="#about">Work Experience</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#services">What I Build</a><a href="#contact" class="cta">Contact</a>
     </div>
   </div>
 </nav>
@@ -200,9 +210,48 @@ footer a{color:var(--acc-d)}
 </header>
 
 <main class="wrap">
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head"><div><p class="num">01 — WORK EXPERIENCE</p><h2 id="about-h">Software for everyday work.</h2></div></div>
+    <div class="about-grid">
+      <div>
+        <p class="big">I enjoy turning everyday operational problems into software that is clear, fast and useful.</p>
+        <p>My work focuses on the workflows people rely on: keeping stock accurate, managing bookings and members, tracking orders, and making farm and carbon data easier to understand and verify.</p>
+        <p>At the Pakistan branch of UK-based SAWiE Private Limited and at Veri Carbon MRV Private Limited I contribute to agriculture and carbon-MRV software, and I also work at Future Click Software House in Karor Lal Esan. I have completed online courses on remote sensing and NDVI, and I apply that learning to agriculture monitoring and model training. For local businesses, I build the same kind of practical systems — sized for a single shop, not a corporation.</p>
+      </div>
+      <figure class="profile">
+        <img src="assets/ali-muzamil.jpg" alt="Portrait of Ali Muzamil" width="720" height="960" loading="lazy">
+        <figcaption><b>Ali Muzamil</b>Full-Stack &amp; AI Developer · Pakistan</figcaption>
+      </figure>
+    </div>
+    <div class="roles">
+      <div class="role"><small>Now</small><h3>Full-Stack &amp; AI Developer, SAWiE Private Limited</h3><p>Pakistan branch of the UK-based company — farm data, dashboards and traceability for carbon MRV and agriculture.</p></div>
+      <div class="role"><small>Now</small><h3>Software Developer, Veri Carbon MRV Private Limited</h3><p>Pakistan branch work on carbon-MRV and agriculture software, including remote-sensing and NDVI monitoring.</p></div>
+      <div class="role"><small>Now</small><h3>Software Developer, Future Click Software House</h3><p>Software development work in Karor Lal Esan.</p></div>
+      <div class="role"><small>2024 — 2028</small><h3>BSCS, Emerson University Multan</h3><p>Bachelor of Science in Computer Science.</p></div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="sec-head">
+      <div><p class="num">02 — SKILLS</p><h2 id="skills-h">What I build with.</h2></div>
+      <p>Frontend to database, one stack I use every day — no percentage bars, just the tools behind my projects.</p>
+    </div>
+    <dl class="skills">
+      <div class="sk-row"><dt>Frontend</dt><dd><span class="chip main">React</span><span class="chip main">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Tailwind CSS</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Framer Motion</span></dd></div>
+      <div class="sk-row"><dt>Backend</dt><dd><span class="chip main">Python</span><span class="chip main">FastAPI</span><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">REST APIs</span></dd></div>
+      <div class="sk-row"><dt>Databases</dt><dd><span class="chip main">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Neon</span><span class="chip">SQLite</span><span class="chip">MongoDB</span><span class="chip">MongoDB Compass</span><span class="chip">SQLAlchemy</span></dd></div>
+      <div class="sk-row"><dt>Special Skill</dt><dd><span class="chip main">AI Agents</span><span class="chip main">Python Automation</span><span class="chip">Workflow Automation</span></dd></div>
+      <div class="sk-row"><dt>Data &amp; ML</dt><dd><span class="chip main">Machine Learning</span><span class="chip">Deep Learning</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">Model training</span><span class="chip">Data dashboards</span></dd></div>
+      <div class="sk-row"><dt>Agriculture &amp; Remote Sensing</dt><dd><span class="chip main">Agriculture</span><span class="chip">Remote sensing</span><span class="chip">NDVI monitoring</span><span class="chip">Model training</span><span class="chip">Completed remote sensing &amp; NDVI courses</span></dd></div>
+      <div class="sk-row"><dt>Mobile</dt><dd><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Kotlin</span></dd></div>
+      <div class="sk-row"><dt>Tools &amp; Cloud</dt><dd><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span><span class="chip">Railway</span><span class="chip">Vercel</span><span class="chip">Vite</span><span class="chip">Firebase</span><span class="chip">Railway deployment</span><span class="chip">Hostinger</span><span class="chip">GoDaddy</span></dd></div>
+      <div class="sk-row"><dt>Security &amp; Hosting</dt><dd><span class="chip main">Authentication</span><span class="chip">Authorization</span><span class="chip">Web security</span><span class="chip">Domain &amp; hosting</span><span class="chip">Hostinger</span><span class="chip">GoDaddy</span></dd></div>
+    </dl>
+  </section>
+
   <section id="work" aria-labelledby="work-h">
     <div class="sec-head">
-      <div><p class="num">01 — SELECTED WORK</p><h2 id="work-h">Real systems, real screens.</h2></div>
+      <div><p class="num">03 — PROJECTS</p><h2 id="work-h">Real systems, real screens.</h2></div>
       <p>Every project below is shown with its actual interface. Open the live app or the GitHub repository to see how it is built.</p>
     </div>
 
@@ -323,48 +372,9 @@ footer a{color:var(--acc-d)}
   <p class="agents-note">Projects shown here are demo versions. The real versions are in working use or handed over to the companies/shops, and the code uploaded to GitHub is demo code due to confidentiality and security.</p>
   </section>
 
-  <section id="skills" aria-labelledby="skills-h">
-    <div class="sec-head">
-      <div><p class="num">02 — SKILLS</p><h2 id="skills-h">What I build with.</h2></div>
-      <p>Frontend to database, one stack I use every day — no percentage bars, just the tools behind the projects above.</p>
-    </div>
-    <dl class="skills">
-      <div class="sk-row"><dt>Frontend</dt><dd><span class="chip main">React</span><span class="chip main">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Tailwind CSS</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Framer Motion</span></dd></div>
-      <div class="sk-row"><dt>Backend</dt><dd><span class="chip main">Python</span><span class="chip main">FastAPI</span><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">REST APIs</span></dd></div>
-      <div class="sk-row"><dt>Databases</dt><dd><span class="chip main">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Neon</span><span class="chip">SQLite</span><span class="chip">MongoDB</span><span class="chip">MongoDB Compass</span><span class="chip">SQLAlchemy</span></dd></div>
-      <div class="sk-row"><dt>Special Skill</dt><dd><span class="chip main">AI Agents</span><span class="chip main">Python Automation</span><span class="chip">Workflow Automation</span></dd></div>
-      <div class="sk-row"><dt>Data &amp; ML</dt><dd><span class="chip main">Machine Learning</span><span class="chip">Deep Learning</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">Model training</span><span class="chip">Data dashboards</span></dd></div>
-      <div class="sk-row"><dt>Agriculture &amp; Remote Sensing</dt><dd><span class="chip main">Agriculture</span><span class="chip">Remote sensing</span><span class="chip">NDVI monitoring</span><span class="chip">Model training</span><span class="chip">Completed remote sensing &amp; NDVI courses</span></dd></div>
-      <div class="sk-row"><dt>Mobile</dt><dd><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Kotlin</span></dd></div>
-      <div class="sk-row"><dt>Tools &amp; Cloud</dt><dd><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span><span class="chip">Railway</span><span class="chip">Vercel</span><span class="chip">Vite</span><span class="chip">Firebase</span><span class="chip">Railway deployment</span><span class="chip">Hostinger</span><span class="chip">GoDaddy</span></dd></div>
-      <div class="sk-row"><dt>Security &amp; Hosting</dt><dd><span class="chip main">Authentication</span><span class="chip">Authorization</span><span class="chip">Web security</span><span class="chip">Domain &amp; hosting</span><span class="chip">Hostinger</span><span class="chip">GoDaddy</span></dd></div>
-    </dl>
-  </section>
-
-  <section id="about" aria-labelledby="about-h">
-    <div class="sec-head"><div><p class="num">03 — ABOUT</p><h2 id="about-h">Software for everyday work.</h2></div></div>
-    <div class="about-grid">
-      <div>
-        <p class="big">I enjoy turning everyday operational problems into software that is clear, fast and useful.</p>
-        <p>My work focuses on the workflows people rely on: keeping stock accurate, managing bookings and members, tracking orders, and making farm and carbon data easier to understand and verify.</p>
-        <p>At the Pakistan branch of UK-based SAWiE Private Limited and at Veri Carbon MRV Private Limited I contribute to agriculture and carbon-MRV software, and I also work at Future Click Software House in Karor Lal Esan. I have completed online courses on remote sensing and NDVI, and I apply that learning to agriculture monitoring and model training. For local businesses, I build the same kind of practical systems — sized for a single shop, not a corporation.</p>
-      </div>
-      <figure class="profile">
-        <img src="assets/ali-muzamil.jpg" alt="Portrait of Ali Muzamil" width="720" height="960" loading="lazy">
-        <figcaption><b>Ali Muzamil</b>Full-Stack &amp; AI Developer · Pakistan</figcaption>
-      </figure>
-    </div>
-    <div class="roles">
-      <div class="role"><small>Now</small><h3>Full-Stack &amp; AI Developer, SAWiE Private Limited</h3><p>Pakistan branch of the UK-based company — farm data, dashboards and traceability for carbon MRV and agriculture.</p></div>
-      <div class="role"><small>Now</small><h3>Software Developer, Veri Carbon MRV Private Limited</h3><p>Pakistan branch work on carbon-MRV and agriculture software, including remote-sensing and NDVI monitoring.</p></div>
-      <div class="role"><small>Now</small><h3>Software Developer, Future Click Software House</h3><p>Software development work in Karor Lal Esan.</p></div>
-      <div class="role"><small>2024 — 2028</small><h3>BSCS, Emerson University Multan</h3><p>Bachelor of Science in Computer Science.</p></div>
-    </div>
-  </section>
-
   <section id="services" aria-labelledby="services-h">
     <div class="sec-head">
-      <div><p class="num">04 — SERVICES</p><h2 id="services-h">What I can build for you.</h2></div>
+      <div><p class="num">04 — WHAT I BUILD</p><h2 id="services-h">What I can build for you.</h2></div>
       <p>Tell me the workflow. I’ll tell you honestly what it needs — and what it doesn’t.</p>
     </div>
     <div class="services">
@@ -378,7 +388,7 @@ footer a{color:var(--acc-d)}
 
   <section id="ai-agents" aria-labelledby="agents-h">
     <div class="sec-head">
-      <div><p class="num">05 — AI AGENTS</p><h2 id="agents-h">Agents that automate work.</h2></div>
+      <div><p class="num">04 — WHAT I BUILD · AI AGENTS</p><h2 id="agents-h">Agents that automate work.</h2></div>
       <p>My special skill: building AI agents with Python that take repetitive tasks off your plate. Agent work I am building and can build for your workflow:</p>
     </div>
     <div class="services">
@@ -393,7 +403,7 @@ footer a{color:var(--acc-d)}
   </section>
 
   <section id="process" aria-labelledby="process-h">
-    <div class="sec-head"><div><p class="num">06 — PROCESS</p><h2 id="process-h">How a project runs.</h2></div></div>
+    <div class="sec-head"><div><p class="num">04 — WHAT I BUILD · PROCESS</p><h2 id="process-h">How a project runs.</h2></div></div>
     <div class="process">
       <div class="step"><b>1</b><h3>Tell me the problem</h3><p>Share the workflow you want to improve and who will use it.</p></div>
       <div class="step"><b>2</b><h3>Agree on scope</h3><p>Features, timeline and estimate — clear before development starts.</p></div>
@@ -405,7 +415,7 @@ footer a{color:var(--acc-d)}
 
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <p class="eyebrow">07 — Contact</p>
+    <p class="eyebrow">05 — Contact</p>
     <h2 id="contact-h">Have a system in mind? Let’s talk.</h2>
     <p>Message me on WhatsApp with your idea — a dashboard, a website, or a workflow that needs simplifying. I reply personally.</p>
     <div class="btns">
@@ -438,6 +448,35 @@ document.documentElement.classList.add('js');
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   document.getElementById('yr').textContent=new Date().getFullYear();
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var navLinks=[].slice.call(menu.querySelectorAll('a[href^="#"]'));
+  function setActive(id){if(id==='ai-agents'||id==='process')id='services';navLinks.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+  var shifting=false;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href').slice(1),target=document.getElementById(id);
+      if(!target||shifting)return;
+      e.preventDefault(); close(); setActive(id);
+      var label=(a.textContent||id).trim().replace(/\s+/g,' ');
+      document.getElementById('shift-label').textContent=label==='Let’s talk'?'Contact':label;
+      function go(){
+        var y=id==='top'?0:target.getBoundingClientRect().top+window.pageYOffset-76;
+        window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+        history.pushState(null,'','#'+id);
+        target.setAttribute('tabindex','-1'); target.focus({preventScroll:true});
+      }
+      if(reduce){go();return;}
+      shifting=true; document.body.classList.add('section-leaving');
+      setTimeout(function(){
+        go(); document.body.classList.remove('section-leaving'); document.body.classList.add('section-entering');
+        setTimeout(function(){document.body.classList.remove('section-entering');shifting=false;},620);
+      },360);
+    });
+  });
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)setActive(x.target.id);});},{rootMargin:'-35% 0px -55% 0px'});
+    ['top','work','skills','about','services','ai-agents','process','contact'].forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el);});
+  }
   var els=document.querySelectorAll('.rv');
   if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
   var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
