@@ -1,9 +1,17 @@
 # Ali Muzamil — Portfolio
 
-Static portfolio site. Open `index.html` directly or serve this folder with any static web server.
+Live: https://alimuzamil726.github.io/portfolio/
+
+Static single-page portfolio for Ali Muzamil, Full-Stack Developer (React, TypeScript, Python, FastAPI, PostgreSQL), Multan, Pakistan.
 
 ## Contents
-- `index.html` — responsive single-page portfolio
-- `assets/` — project screenshots, profile photo (`ali-muzamil.jpg`) and nav avatar (`ali-avatar.jpg`), and self-hosted fonts in `assets/fonts/`
+- `index.html` — responsive, accessible single-page portfolio (no build step)
+- `assets/` — real project screenshots and profile photo
 
-Before publishing, verify that all project links and the CarbonLens demo are live, confirm the availability status is current, and ensure screenshots contain only data you are authorized to share. Fonts: Source Serif 4 (headings) and Source Sans 3 (text), both SIL Open Font License. Contact options remain limited to the supplied GitHub profile because no email or LinkedIn URL was provided.
+## Contact
+- WhatsApp: 0327 7806881
+- Email: alimuzamiliqbal@gmail.com
+- GitHub: https://github.com/AliMuzamil726
+- LinkedIn: https://www.linkedin.com/in/ali-muzamil-950033405
+
+Open `index.html` directly or serve this folder with any static web server. Before publishing changes, verify project links and that screenshots contain only data authorized for sharing.
