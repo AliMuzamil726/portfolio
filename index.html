@@ -99,13 +99,9 @@ h2{font-size:clamp(2rem,4vw,3rem)}
 .more h3{font-size:1.18rem;font-family:var(--sans);font-weight:700}
 .more p{margin:0;color:var(--mut);font-size:.96rem}
 .more span{font-weight:700;color:var(--acc-d);white-space:nowrap;font-size:.92rem}
-.about-grid{display:grid;grid-template-columns:1fr 300px;gap:3.5rem;align-items:start}
+.about-grid{display:block;max-width:840px}
 .about-grid .big{font-family:var(--serif);font-size:clamp(1.55rem,2.6vw,2.1rem);line-height:1.35;margin:0 0 1.2rem}
-.about-grid p{color:var(--mut);max-width:56ch}
-.profile{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
-.profile img{aspect-ratio:3/4;object-fit:cover;width:100%}
-.profile figcaption{padding:.9rem 1.1rem;background:#fff;border-top:1px solid var(--line);font-size:.9rem;color:var(--mut)}
-.profile b{display:block;color:var(--ink);font-size:1rem}
+.about-grid p{color:var(--mut);max-width:72ch}
 .roles{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.6rem}
 .role{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:1.7rem}
 .role small{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:600}
@@ -145,7 +141,6 @@ footer a{color:var(--acc-d)}
  .hero-photo{width:118px;right:10px;bottom:-26px}.hero-portrait{margin:0 auto;max-width:360px}
  .project,.project.flip{grid-template-columns:1fr;gap:1.8rem;padding:2.4rem 0}
  .project.flip .p-text{order:0}
- .about-grid{grid-template-columns:1fr}.profile{max-width:300px}
  .process{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
@@ -219,10 +214,6 @@ body.section-entering header,body.section-entering main,body.section-entering .c
         <p>My work focuses on the workflows people rely on: keeping stock accurate, managing bookings and members, tracking orders, and making farm and carbon data easier to understand and verify.</p>
         <p>At the Pakistan branch of UK-based SAWiE Private Limited and at Veri Carbon MRV Private Limited I contribute to agriculture and carbon-MRV software, and I also work at Future Click Software House in Karor Lal Esan. I have completed online courses on remote sensing and NDVI, and I apply that learning to agriculture monitoring and model training. For local businesses, I build the same kind of practical systems — sized for a single shop, not a corporation.</p>
       </div>
-      <figure class="profile">
-        <img src="assets/ali-muzamil.jpg" alt="Portrait of Ali Muzamil" width="720" height="960" loading="lazy">
-        <figcaption><b>Ali Muzamil</b>Full-Stack &amp; AI Developer · Pakistan</figcaption>
-      </figure>
     </div>
     <div class="roles">
       <div class="role"><small>Now</small><h3>Full-Stack &amp; AI Developer, SAWiE Private Limited</h3><p>Pakistan branch of the UK-based company — farm data, dashboards and traceability for carbon MRV and agriculture.</p></div>
