@@ -9,7 +9,7 @@ Static single-page portfolio for Ali Muzamil, Full-Stack Developer (React, TypeS
 - `assets/` — real project screenshots and profile photo
 
 ## Contact
-- WhatsApp: 0327 7806881
+- WhatsApp: use the WhatsApp button on the portfolio (number not shown)
 - Email: alimuzamiliqbal@gmail.com
 - GitHub: https://github.com/AliMuzamil726
 - LinkedIn: https://www.linkedin.com/in/ali-muzamil-950033405
